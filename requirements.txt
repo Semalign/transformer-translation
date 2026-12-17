@@ -1,0 +1,8 @@
+torch>=2.3
+numpy
+sentencepiece>=0.2.0
+sacrebleu>=2.4
+matplotlib>=3.7
+tqdm
+datasets>=2.19,<4.0   # <4.0 because IWSLT2017 still uses a loading script
+pytest                 # only needed to run the tests
