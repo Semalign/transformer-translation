@@ -4,7 +4,6 @@ An encoder–decoder **Transformer** ("Attention Is All You Need", Vaswani et al
 written in plain PyTorch. Scaled dot-product attention, multi-head attention, positional encoding, masks and the
 encoder/decoder blocks are all implemented by hand — **no `nn.MultiheadAttention`, no `nn.Transformer`**.
 
-> **Group 6 assignment** · English → French on OPUS Books (English → German on IWSLT 2017 is also supported)
 
 **Included OPUS Books result:** BLEU 23.23 · chrF 48.35 on 5,885 held-out test sentences · 7.58 M parameters · best epoch 15
 Full metrics are in [`results/metrics.json`](results/metrics.json); the trained checkpoint and tokenizer are included in `checkpoints/`.
