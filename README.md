@@ -6,11 +6,11 @@ encoder/decoder blocks are all implemented by hand — **no `nn.MultiheadAttenti
 
 > **Group 6 assignment** · English → French on OPUS Books (English → German on IWSLT 2017 is also supported)
 
-<!-- After training, replace the line below with your numbers (they are written to results/metrics.json) -->
-**Included smoke-test result:** BLEU 99.77 · chrF 99.98 on 500 held-out test sentences · 0.965 M parameters · best epoch 8
+**Included OPUS Books result:** BLEU 23.23 · chrF 48.35 on 5,885 held-out test sentences · 7.58 M parameters · best epoch 15
+Full metrics are in [`results/metrics.json`](results/metrics.json); the trained checkpoint and tokenizer are included in `checkpoints/`.
 
-This included run uses the repository's synthetic toy dataset and is committed so the project can be tested immediately.
-For a real English→French or English→German run, use the OPUS Books or IWSLT commands below.
+The included run uses the full cleaned OPUS Books English→French training split. IWSLT 2017 English→German and the
+synthetic toy dataset are also supported.
 
 ---
 
@@ -48,8 +48,8 @@ flowchart LR
 
 | Hyper-parameter | Value | | Hyper-parameter | Value |
 |---|---|---|---|---|
-| `d_model` | 256 (toy run: 128) | | Layers (enc / dec) | 3 / 3 (toy: 2 / 2) |
-| Heads | 8 (`d_k` = 32; toy: 4) | | Feed-forward size | 1024 (toy: 512) |
+| `d_model` | 256 | | Layers (enc / dec) | 3 / 3 |
+| Heads | 8 (`d_k` = 32) | | Feed-forward size | 1024 |
 | Dropout | 0.1 | | Vocabulary | 8000 joint BPE (SentencePiece) |
 | Optimizer | Adam (β=0.9/0.98) + Noam warm-up (2000 steps) | | Loss | Cross-entropy, label smoothing 0.1 |
 
@@ -111,16 +111,31 @@ Open [`notebooks/colab_train.ipynb`](notebooks/colab_train.ipynb) in Colab, swit
 | | |
 |---|---|
 | Dataset | OPUS Books, English → French (`Helsinki-NLP/opus_books`) |
-| Splits | OPUS Books ships only a train split, so we shuffle with seed 42 and cut **90 % train / 5 % validation / 5 % test** |
-| Cleaning | pairs with an empty side, more than 50 words, or a word-count ratio above 2.5 are removed; training pairs longer than 100 BPE tokens are skipped |
-| Included toy run | Full 20,000-pair training split; 500 validation pairs; 500 test pairs; seed 42; stored in `results/data_card.json` |
-| Tokenizer | one joint SentencePiece BPE model (8000 pieces) trained on the training split only |
+| Splits | OPUS Books provides a train split; shuffled with seed 42 and split into 90 % train / 5 % validation / 5 % test before cleaning |
+| Counts after cleaning | 105,650 train; 5,908 validation; 5,885 test pairs |
+| Cleaning | Empty pairs, sentences over 50 words, and pairs with word-count ratio above 2.5 are removed; pairs longer than 100 BPE tokens are skipped for model training |
+| Training subset | Full cleaned training split; no subsampling |
+| Tokenizer | Joint SentencePiece BPE, 8,000 pieces, trained on the training split only |
+| Data card | [`results/data_card.json`](results/data_card.json) |
 
 ## 6. Results
 
-> Replace the placeholders after training. All files below are produced by the commands in section 4.
+Results below are from the included OPUS Books checkpoint. Evaluation uses greedy decoding on the complete held-out test
+set; the sample translations use beam search with beam size 4.
 
-**Training and validation loss** (`results/loss_curve.png`) — included toy run
+| Metric | Result |
+|---|---:|
+| BLEU | 23.23 |
+| chrF | 48.35 |
+| Test sentences | 5,885 |
+| Best epoch | 15 |
+| Best validation loss | 2.0026 |
+| Trainable parameters | 7,578,624 |
+
+The training run used `d_model=256`, 8 heads, 3 encoder and decoder layers, `d_ff=1024`, batch size 64, 15 epochs,
+and seed 42. Per-epoch training and validation losses are in [`results/history.json`](results/history.json).
+
+**Training and validation loss** (`results/loss_curve.png`)
 
 ![loss curve](results/loss_curve.png)
 
@@ -128,9 +143,9 @@ Open [`notebooks/colab_train.ipynb`](notebooks/colab_train.ipynb) in Colab, swit
 
 | # | Source | Reference | Model translation |
 |---|---|---|---|
-| 1 | your sings man sees sun the | ehtix nusix seesix namix sgnisix ruoyix | ehtix nusix seesix namix sgnisix ruoyix |
-| 2 | sees sun blue dog takes song | gnosix sekatix godix eulbix nusix seesix | gnosix sekatix godix eulbix nusix seesix |
-| 3 | queen sees sleeps dog tree the blue | eulbix ehtix eertix godix speelsix seesix neeuqix | eulbix ehtix eertix godix speelsix seesix neeuqix |
+| 1 | Mme. Bonacieux looked earnestly at the young man. | Mme Bonacieux regarda fixement le jeune homme. | Mme Bonacieux regarda gravement le jeune homme. |
+| 2 | "Early eighteenth century, unless it is a forgery." | – Qui date du début du XVIIIe siècle, s’il ne s’agit pas d’un faux. | -- À dix-huitième siècle, si c'est un pardon. |
+| 3 | At other moments, he would rise with a bound from his chair. | Dans d’autres instants, il se levait en sursaut de sa chaise. | D'autres moments, il se levait d'un bond de sa chaise. |
 
 **Masked decoder self-attention** — the hatched upper triangle is the causal mask: a target word can never see future words.
 
