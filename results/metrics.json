@@ -1,0 +1,10 @@
+{
+  "bleu": 23.23,
+  "chrf": 48.35,
+  "num_test_sentences": 5885,
+  "decoding": "greedy",
+  "best_epoch": 15,
+  "best_val_loss": 2.0026,
+  "parameters": 7578624,
+  "bleu_signature": "BLEU = 23.23 54.9/29.3/17.7/11.0 (BP = 0.983 ratio = 0.983 hyp_len = 118131 ref_len = 120142)"
+}

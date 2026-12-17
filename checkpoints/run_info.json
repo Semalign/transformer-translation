@@ -1,0 +1,37 @@
+{
+  "model_config": {
+    "vocab_size": 8000,
+    "d_model": 256,
+    "n_heads": 8,
+    "d_ff": 1024,
+    "n_layers": 3,
+    "dropout": 0.1,
+    "max_len": 128,
+    "tie_weights": true,
+    "pre_norm": true,
+    "pad_id": 0
+  },
+  "train_args": {
+    "data_dir": "data/processed/opus_books_en-fr",
+    "ckpt_dir": "checkpoints",
+    "results_dir": "results",
+    "d_model": 256,
+    "n_heads": 8,
+    "d_ff": 1024,
+    "n_layers": 3,
+    "dropout": 0.1,
+    "post_ln": false,
+    "no_tie_weights": false,
+    "max_tokens": 100,
+    "epochs": 15,
+    "batch_size": 64,
+    "lr_factor": 1.0,
+    "warmup": 2000,
+    "label_smoothing": 0.1,
+    "patience": 5,
+    "no_amp": false,
+    "num_workers": 2,
+    "seed": 42,
+    "device": "auto"
+  }
+}

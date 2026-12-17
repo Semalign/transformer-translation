@@ -1,0 +1,7 @@
+{
+  "source": "The profit was the same regularly each month.",
+  "reference": "Les bénéfices, chaque mois, étaient régulièrement les mêmes.",
+  "model_translation": "Le profit était toujours toujours le même mois régulièrement.",
+  "decoder_layer": 3,
+  "head": 0
+}
