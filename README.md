@@ -58,7 +58,7 @@ source/target/output embedding matrix (joint vocabulary), gradient clipping at 1
 ## 3. Setup
 
 ```bash
-git clone <your-repo-url> && cd <repo-folder>
+git clone https://github.com/semalign/transformer-translation && cd transformer-translation
 python3 -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 python -m pip install -r requirements.txt
 pytest -q                                              # attention, masks, positional encoding and model tests
