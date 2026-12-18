@@ -69,12 +69,3 @@ by the sum (8). The `/ sqrt(d_k)` keeps the dot products from growing with the d
 | `inference.py → greedy_decode` | pick the most probable token each step | "Generate one token, append it, repeat until `<eos>`." |
 | `inference.py → beam_search` | keep the k best partial translations | "Greedy can't undo a bad choice; beam search keeps alternatives alive." |
 | `inference.py → collect_attention` | returns every layer's attention weights | feeds the heatmaps |
-
-## Suggested live-demo order (≈10 minutes)
-
-1. `pytest -q` — "we verified attention against PyTorch's reference and proved the causal mask blocks the future."
-2. Open `attention.py` — walk through the four lines of `scaled_dot_product_attention`.
-3. Show the three attention uses in the table above (`layers.py`).
-4. Show `results/loss_curve.png`, then `python translate.py --examples 3`.
-5. Show the two heatmaps: *hatched triangle = causal mask*, *cross-attention = which source words are read*.
-6. Optional: `python translate.py --text "..."` with a sentence from the audience.
